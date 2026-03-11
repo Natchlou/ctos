@@ -4,6 +4,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ============================================
+   WATCH DOGS: LEGION — DedSec Brand System
+   ============================================ */
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -47,73 +51,111 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ── Light mode (London daylight / Albion UI) ── */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  /* DedSec Orange comme couleur primaire sur fond clair */
+  --background:        oklch(0.96 0.005 240);   /* #F0F2F5 — Interface White */
+  --foreground:        oklch(0.12 0.01  240);   /* #080A0D — Void Black       */
+
+  --card:              oklch(1    0     0  );
+  --card-foreground:   oklch(0.12 0.01  240);
+
+  --popover:           oklch(1    0     0  );
+  --popover-foreground:oklch(0.12 0.01  240);
+
+  /* DedSec Orange #FF6B1A → oklch(0.68 0.21 38) */
+  --primary:           oklch(0.68 0.21  38);
+  --primary-foreground:oklch(0.12 0.01  240);
+
+  --secondary:         oklch(0.90 0.005 240);
+  --secondary-foreground: oklch(0.20 0.01 240);
+
+  --muted:             oklch(0.92 0.005 240);
+  --muted-foreground:  oklch(0.46 0.01  240);   /* #6B7280 — Muted Grey */
+
+  /* Orange Light #FF8C42 comme accent */
+  --accent:            oklch(0.74 0.18  46);
+  --accent-foreground: oklch(0.12 0.01  240);
+
+  /* Alert Red-Orange #E8430A */
+  --destructive:       oklch(0.60 0.22  30);
+
+  --border:            oklch(0.82 0.01  240);
+  --input:             oklch(0.88 0.01  240);
+  --ring:              oklch(0.68 0.21  38);    /* Orange ring focus */
+
+  /* Charts — teintes orange/ambre DedSec */
+  --chart-1:           oklch(0.68 0.21  38);    /* Orange primaire   */
+  --chart-2:           oklch(0.74 0.18  46);    /* Orange light      */
+  --chart-3:           oklch(0.60 0.22  30);    /* Red-orange alert  */
+  --chart-4:           oklch(0.46 0.01  240);   /* Muted grey        */
+  --chart-5:           oklch(0.88 0.17  145);   /* Hack Green clair  */
+
+  /* Pas de border-radius anguleux — style HUD */
+  --radius: 0.125rem;
+
+  --sidebar:                  oklch(0.93 0.005 240);
+  --sidebar-foreground:       oklch(0.12 0.01  240);
+  --sidebar-primary:          oklch(0.68 0.21  38);
+  --sidebar-primary-foreground:oklch(0.12 0.01 240);
+  --sidebar-accent:           oklch(0.88 0.01  240);
+  --sidebar-accent-foreground:oklch(0.20 0.01  240);
+  --sidebar-border:           oklch(0.78 0.01  240);
+  --sidebar-ring:             oklch(0.68 0.21  38);
 }
 
+/* ── Dark mode (Londres dystopique / Interface DedSec) ── */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.87 0.00 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.371 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.809 0.105 251.813);
-  --chart-2: oklch(0.623 0.214 259.815);
-  --chart-3: oklch(0.546 0.245 262.881);
-  --chart-4: oklch(0.488 0.243 264.376);
-  --chart-5: oklch(0.424 0.199 265.638);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  /* #080A0D — Void Black */
+  --background:        oklch(0.11 0.008 240);
+  /* #F0F2F5 — Interface White */
+  --foreground:        oklch(0.94 0.005 240);
+
+  /* #111418 — Dark Interface */
+  --card:              oklch(0.16 0.008 240);
+  --card-foreground:   oklch(0.94 0.005 240);
+
+  /* #1C2128 — Med Gray */
+  --popover:           oklch(0.20 0.01  240);
+  --popover-foreground:oklch(0.94 0.005 240);
+
+  /* DedSec Orange #FF6B1A */
+  --primary:           oklch(0.68 0.21  38);
+  --primary-foreground:oklch(0.11 0.008 240);
+
+  /* #1C2128 */
+  --secondary:         oklch(0.20 0.01  240);
+  --secondary-foreground: oklch(0.94 0.005 240);
+
+  --muted:             oklch(0.20 0.01  240);
+  --muted-foreground:  oklch(0.52 0.01  240);
+
+  /* Orange Light #FF8C42 */
+  --accent:            oklch(0.25 0.01  240);
+  --accent-foreground: oklch(0.94 0.005 240);
+
+  /* Alert Red-Orange #E8430A */
+  --destructive:       oklch(0.60 0.22  30);
+
+  --border:            oklch(1    0     0   / 10%);
+  --input:             oklch(1    0     0   / 12%);
+  --ring:              oklch(0.68 0.21  38);
+
+  /* Charts — orange vif sur fond sombre */
+  --chart-1:           oklch(0.68 0.21  38);    /* DedSec Orange     */
+  --chart-2:           oklch(0.74 0.18  46);    /* Orange Light      */
+  --chart-3:           oklch(0.85 0.22  145);   /* Hack Green #00FF41*/
+  --chart-4:           oklch(0.60 0.22  30);    /* Red-orange alert  */
+  --chart-5:           oklch(0.52 0.01  240);   /* Muted Grey        */
+
+  --sidebar:                   oklch(0.16 0.008 240);
+  --sidebar-foreground:        oklch(0.94 0.005 240);
+  --sidebar-primary:           oklch(0.68 0.21  38);
+  --sidebar-primary-foreground:oklch(0.11 0.008 240);
+  --sidebar-accent:            oklch(0.20 0.01  240);
+  --sidebar-accent-foreground: oklch(0.94 0.005 240);
+  --sidebar-border:            oklch(1    0     0   / 10%);
+  --sidebar-ring:              oklch(0.68 0.21  38);
 }
 
 @layer base {
