@@ -15,7 +15,6 @@ export default function CtosMapWrapper() {
     const fetchPoints = async () => {
       try {
         const data = await getPoints();
-        // Drizzle retourne metadata en JSON parsé, on cast directement
         setPoints(data as CtosPoint[]);
       } catch (error) {
         console.error("Erreur lors du chargement des points :", error);
@@ -30,7 +29,6 @@ export default function CtosMapWrapper() {
   const handlePointAdd = async (point: CtosPoint) => {
     try {
       await createPoint(point);
-      // Rafraîchit la liste après ajout
       const data = await getPoints();
       setPoints(data as CtosPoint[]);
     } catch (error) {
@@ -49,22 +47,14 @@ export default function CtosMapWrapper() {
 
   if (loading) {
     return (
-      <div style={{
-        width: "100vw", height: "100vh",
-        background: "#020d18",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        fontFamily: "'Share Tech Mono', monospace",
-        color: "#00d4ff",
-        letterSpacing: 3,
-        fontSize: 12,
-      }}>
+      <div className="w-full h-full flex items-center justify-center bg-[#020d18] font-mono text-[#00d4ff] tracking-widest text-xs">
         ctOS // CHARGEMENT DU RÉSEAU...
       </div>
     );
   }
 
   return (
-    <div style={{ width: "100vw", height: "100vh" }}>
+    <div className="w-full h-full">
       <CtosMap
         initialPoints={points}
         defaultCenter={[43.664519, 4.178753]}
