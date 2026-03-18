@@ -27,4 +27,8 @@ function CoinIcon({ size = 24, className }: { size?: number; className?: string 
   );
 }
 
+function MoneyIcon() {
+  return 
+}
+
 export { CoinIcon };

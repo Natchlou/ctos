@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { HammerIcon } from "lucide-react";
 import MissionForm from "@/components/admin/form-mission";
+import DataManager from "@/components/admin/form-data";
 
 type Tab = "Missions" | "Tech" | "Team" | "Data" | "Store";
 
@@ -10,6 +11,8 @@ function renderPage(tab: Tab) {
   switch (tab) {
     case "Missions":
       return <MissionForm />;
+    case "Data":
+      return <DataManager />
     default:
       return (
         <div className="flex mx-auto mt-10">

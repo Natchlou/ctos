@@ -6,165 +6,315 @@
 
 /* ============================================
    WATCH DOGS: LEGION — DedSec Brand System
+   ============================================
+   3 couleurs signature :
+   • Hack Green  #00FF41  → DedSec / primaire
+   • Albion Orange #FF6B1A → Ennemi / destructive
+   • CTOS Blue   #00D4FF  → Surveillance / info
    ============================================ */
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
-  --color-ring: var(--ring);
-  --color-input: var(--input);
-  --color-border: var(--border);
-  --color-destructive: var(--destructive);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent: var(--accent);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-muted: var(--muted);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-popover: var(--popover);
-  --color-card-foreground: var(--card-foreground);
-  --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
+  --color-background:               var(--background);
+  --color-foreground:               var(--foreground);
+  --font-sans:                      var(--font-sans);
+  --font-mono:                      var(--font-geist-mono);
+
+  /* DedSec semantic tokens */
+  --color-hack:                     var(--hack);
+  --color-hack-foreground:          var(--hack-foreground);
+  --color-albion:                   var(--albion);
+  --color-albion-foreground:        var(--albion-foreground);
+  --color-ctos:                     var(--ctos);
+  --color-ctos-foreground:          var(--ctos-foreground);
+
+  --color-sidebar-ring:             var(--sidebar-ring);
+  --color-sidebar-border:           var(--sidebar-border);
+  --color-sidebar-accent-foreground:var(--sidebar-accent-foreground);
+  --color-sidebar-accent:           var(--sidebar-accent);
+  --color-sidebar-primary-foreground:var(--sidebar-primary-foreground);
+  --color-sidebar-primary:          var(--sidebar-primary);
+  --color-sidebar-foreground:       var(--sidebar-foreground);
+  --color-sidebar:                  var(--sidebar);
+  --color-chart-5:                  var(--chart-5);
+  --color-chart-4:                  var(--chart-4);
+  --color-chart-3:                  var(--chart-3);
+  --color-chart-2:                  var(--chart-2);
+  --color-chart-1:                  var(--chart-1);
+  --color-ring:                     var(--ring);
+  --color-input:                    var(--input);
+  --color-border:                   var(--border);
+  --color-destructive:              var(--destructive);
+  --color-accent-foreground:        var(--accent-foreground);
+  --color-accent:                   var(--accent);
+  --color-muted-foreground:         var(--muted-foreground);
+  --color-muted:                    var(--muted);
+  --color-secondary-foreground:     var(--secondary-foreground);
+  --color-secondary:                var(--secondary);
+  --color-primary-foreground:       var(--primary-foreground);
+  --color-primary:                  var(--primary);
+  --color-popover-foreground:       var(--popover-foreground);
+  --color-popover:                  var(--popover);
+  --color-card-foreground:          var(--card-foreground);
+  --color-card:                     var(--card);
+
+  /* Angles droits — style HUD/terminal */
+  --radius-sm:  calc(var(--radius) * 0.6);
+  --radius-md:  calc(var(--radius) * 0.8);
+  --radius-lg:  var(--radius);
+  --radius-xl:  calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ── Light mode (London daylight / Albion UI) ── */
+/* ── Light mode (Londres sous Albion — UI de surveillance CTOS) ── */
 :root {
-  /* DedSec Orange comme couleur primaire sur fond clair */
-  --background:        oklch(0.96 0.005 240);   /* #F0F2F5 — Interface White */
-  --foreground:        oklch(0.12 0.01  240);   /* #080A0D — Void Black       */
+  /* Fond : gris froid légèrement bleuté, évoque les écrans CTOS */
+  --background:         oklch(0.94 0.008 220);   /* #EDF0F4 */
+  --foreground:         oklch(0.10 0.015 220);   /* #080C12 — Void Black */
 
-  --card:              oklch(1    0     0  );
-  --card-foreground:   oklch(0.12 0.01  240);
+  --card:               oklch(0.98 0.004 220);   /* blanc cassé froid */
+  --card-foreground:    oklch(0.10 0.015 220);
 
-  --popover:           oklch(1    0     0  );
-  --popover-foreground:oklch(0.12 0.01  240);
+  --popover:            oklch(0.98 0.004 220);
+  --popover-foreground: oklch(0.10 0.015 220);
 
-  /* DedSec Orange #FF6B1A → oklch(0.68 0.21 38) */
-  --primary:           oklch(0.68 0.21  38);
-  --primary-foreground:oklch(0.12 0.01  240);
+  /* PRIMARY = Hack Green #00FF41 → oklch(0.90 0.28 145) */
+  --primary:            oklch(0.85 0.28  145);
+  --primary-foreground: oklch(0.08 0.02  145);   /* vert très sombre sur vert vif */
 
-  --secondary:         oklch(0.90 0.005 240);
-  --secondary-foreground: oklch(0.20 0.01 240);
+  /* SECONDARY = surface froide */
+  --secondary:          oklch(0.88 0.008 220);
+  --secondary-foreground: oklch(0.20 0.012 220);
 
-  --muted:             oklch(0.92 0.005 240);
-  --muted-foreground:  oklch(0.46 0.01  240);   /* #6B7280 — Muted Grey */
+  --muted:              oklch(0.90 0.006 220);
+  --muted-foreground:   oklch(0.44 0.010 220);   /* gris CTOS */
 
-  /* Orange Light #FF8C42 comme accent */
-  --accent:            oklch(0.74 0.18  46);
-  --accent-foreground: oklch(0.12 0.01  240);
+  /* ACCENT = CTOS Blue #00D4FF → oklch(0.82 0.14 210) */
+  --accent:             oklch(0.82 0.14  210);
+  --accent-foreground:  oklch(0.08 0.02  220);
 
-  /* Alert Red-Orange #E8430A */
-  --destructive:       oklch(0.60 0.22  30);
+  /* DESTRUCTIVE = Albion Orange #FF6B1A → oklch(0.68 0.21 38) */
+  --destructive:        oklch(0.68 0.21  38);
 
-  --border:            oklch(0.82 0.01  240);
-  --input:             oklch(0.88 0.01  240);
-  --ring:              oklch(0.68 0.21  38);    /* Orange ring focus */
+  --border:             oklch(0.78 0.012 220);
+  --input:              oklch(0.85 0.008 220);
+  --ring:               oklch(0.85 0.28  145);   /* focus ring = Hack Green */
 
-  /* Charts — teintes orange/ambre DedSec */
-  --chart-1:           oklch(0.68 0.21  38);    /* Orange primaire   */
-  --chart-2:           oklch(0.74 0.18  46);    /* Orange light      */
-  --chart-3:           oklch(0.60 0.22  30);    /* Red-orange alert  */
-  --chart-4:           oklch(0.46 0.01  240);   /* Muted grey        */
-  --chart-5:           oklch(0.88 0.17  145);   /* Hack Green clair  */
+  /* Tokens DedSec nommés explicitement */
+  --hack:               oklch(0.85 0.28  145);   /* #00FF41 Hack Green    */
+  --hack-foreground:    oklch(0.08 0.02  145);
+  --albion:             oklch(0.68 0.21  38);    /* #FF6B1A Albion Orange */
+  --albion-foreground:  oklch(0.08 0.01  38);
+  --ctos:               oklch(0.76 0.14  210);   /* #00D4FF CTOS Blue     */
+  --ctos-foreground:    oklch(0.08 0.02  220);
 
-  /* Pas de border-radius anguleux — style HUD */
+  /* Charts */
+  --chart-1:            oklch(0.85 0.28  145);   /* Hack Green    */
+  --chart-2:            oklch(0.76 0.14  210);   /* CTOS Blue     */
+  --chart-3:            oklch(0.68 0.21  38);    /* Albion Orange */
+  --chart-4:            oklch(0.60 0.22  30);    /* Alert Red     */
+  --chart-5:            oklch(0.44 0.010 220);   /* Muted Grey    */
+
+  /* Angles droits — HUD anguleux */
   --radius: 0.125rem;
 
-  --sidebar:                  oklch(0.93 0.005 240);
-  --sidebar-foreground:       oklch(0.12 0.01  240);
-  --sidebar-primary:          oklch(0.68 0.21  38);
-  --sidebar-primary-foreground:oklch(0.12 0.01 240);
-  --sidebar-accent:           oklch(0.88 0.01  240);
-  --sidebar-accent-foreground:oklch(0.20 0.01  240);
-  --sidebar-border:           oklch(0.78 0.01  240);
-  --sidebar-ring:             oklch(0.68 0.21  38);
+  --sidebar:                   oklch(0.90 0.008 220);
+  --sidebar-foreground:        oklch(0.10 0.015 220);
+  --sidebar-primary:           oklch(0.85 0.28  145);
+  --sidebar-primary-foreground:oklch(0.08 0.02  145);
+  --sidebar-accent:            oklch(0.86 0.008 220);
+  --sidebar-accent-foreground: oklch(0.20 0.012 220);
+  --sidebar-border:            oklch(0.74 0.012 220);
+  --sidebar-ring:              oklch(0.85 0.28  145);
 }
 
-/* ── Dark mode (Londres dystopique / Interface DedSec) ── */
+/* ── Dark mode (Interface DedSec / underground Londres) ── */
 .dark {
-  /* #080A0D — Void Black */
-  --background:        oklch(0.11 0.008 240);
-  /* #F0F2F5 — Interface White */
-  --foreground:        oklch(0.94 0.005 240);
+  /* Fond : noir avec légère teinte verte — écran terminal DedSec */
+  --background:         oklch(0.10 0.012 145);   /* #080D09 — Void Black teinté vert */
+  --foreground:         oklch(0.92 0.020 145);   /* #CFFFD8 — texte vert pâle        */
 
-  /* #111418 — Dark Interface */
-  --card:              oklch(0.16 0.008 240);
-  --card-foreground:   oklch(0.94 0.005 240);
+  /* Cards légèrement plus claires, toujours teintées vert */
+  --card:               oklch(0.14 0.014 145);   /* #0D1510 */
+  --card-foreground:    oklch(0.92 0.020 145);
 
-  /* #1C2128 — Med Gray */
-  --popover:           oklch(0.20 0.01  240);
-  --popover-foreground:oklch(0.94 0.005 240);
+  /* Popovers : bleu-vert CTOS pour les overlays */
+  --popover:            oklch(0.16 0.016 180);   /* #0A1614 — bleu-vert profond */
+  --popover-foreground: oklch(0.92 0.020 145);
 
-  /* DedSec Orange #FF6B1A */
-  --primary:           oklch(0.68 0.21  38);
-  --primary-foreground:oklch(0.11 0.008 240);
+  /* PRIMARY = Hack Green #00FF41 — couleur signature DedSec */
+  --primary:            oklch(0.85 0.28  145);
+  --primary-foreground: oklch(0.08 0.02  145);
 
-  /* #1C2128 */
-  --secondary:         oklch(0.20 0.01  240);
-  --secondary-foreground: oklch(0.94 0.005 240);
+  /* SECONDARY = surface sombre */
+  --secondary:          oklch(0.18 0.016 145);
+  --secondary-foreground: oklch(0.85 0.020 145);
 
-  --muted:             oklch(0.20 0.01  240);
-  --muted-foreground:  oklch(0.52 0.01  240);
+  --muted:              oklch(0.18 0.012 145);
+  --muted-foreground:   oklch(0.50 0.020 145);   /* vert désaturé */
 
-  /* Orange Light #FF8C42 */
-  --accent:            oklch(0.25 0.01  240);
-  --accent-foreground: oklch(0.94 0.005 240);
+  /* ACCENT = CTOS Blue sur fond sombre */
+  --accent:             oklch(0.22 0.018 180);
+  --accent-foreground:  oklch(0.85 0.14  210);   /* texte bleu CTOS */
 
-  /* Alert Red-Orange #E8430A */
-  --destructive:       oklch(0.60 0.22  30);
+  /* DESTRUCTIVE = Albion Orange */
+  --destructive:        oklch(0.68 0.21  38);
 
-  --border:            oklch(1    0     0   / 10%);
-  --input:             oklch(1    0     0   / 12%);
-  --ring:              oklch(0.68 0.21  38);
+  /* Bordures : vert très sombre, presque invisible */
+  --border:             oklch(1    0     0   / 8%);
+  --input:              oklch(1    0     0   / 10%);
+  --ring:               oklch(0.85 0.28  145);   /* focus = Hack Green */
 
-  /* Charts — orange vif sur fond sombre */
-  --chart-1:           oklch(0.68 0.21  38);    /* DedSec Orange     */
-  --chart-2:           oklch(0.74 0.18  46);    /* Orange Light      */
-  --chart-3:           oklch(0.85 0.22  145);   /* Hack Green #00FF41*/
-  --chart-4:           oklch(0.60 0.22  30);    /* Red-orange alert  */
-  --chart-5:           oklch(0.52 0.01  240);   /* Muted Grey        */
+  /* Tokens DedSec */
+  --hack:               oklch(0.85 0.28  145);   /* #00FF41 */
+  --hack-foreground:    oklch(0.08 0.02  145);
+  --albion:             oklch(0.68 0.21  38);    /* #FF6B1A */
+  --albion-foreground:  oklch(0.08 0.01  38);
+  --ctos:               oklch(0.76 0.14  210);   /* #00D4FF */
+  --ctos-foreground:    oklch(0.08 0.02  220);
 
-  --sidebar:                   oklch(0.16 0.008 240);
-  --sidebar-foreground:        oklch(0.94 0.005 240);
-  --sidebar-primary:           oklch(0.68 0.21  38);
-  --sidebar-primary-foreground:oklch(0.11 0.008 240);
-  --sidebar-accent:            oklch(0.20 0.01  240);
-  --sidebar-accent-foreground: oklch(0.94 0.005 240);
-  --sidebar-border:            oklch(1    0     0   / 10%);
-  --sidebar-ring:              oklch(0.68 0.21  38);
+  /* Charts — ordre priorité visuelle sur fond sombre */
+  --chart-1:            oklch(0.85 0.28  145);   /* Hack Green vif   */
+  --chart-2:            oklch(0.76 0.14  210);   /* CTOS Blue        */
+  --chart-3:            oklch(0.68 0.21  38);    /* Albion Orange    */
+  --chart-4:            oklch(0.60 0.22  30);    /* Alert Red-Orange */
+  --chart-5:            oklch(0.50 0.020 145);   /* Vert désaturé    */
+
+  --sidebar:                   oklch(0.13 0.012 145);
+  --sidebar-foreground:        oklch(0.92 0.020 145);
+  --sidebar-primary:           oklch(0.85 0.28  145);
+  --sidebar-primary-foreground:oklch(0.08 0.02  145);
+  --sidebar-accent:            oklch(0.18 0.016 145);
+  --sidebar-accent-foreground: oklch(0.85 0.020 145);
+  --sidebar-border:            oklch(1    0     0   / 8%);
+  --sidebar-ring:              oklch(0.85 0.28  145);
 }
 
+/* ============================================
+   Utilitaires DedSec — classes custom
+   ============================================ */
+@layer utilities {
+  /* Texte couleur Hack Green */
+  .text-hack     { color: var(--hack); }
+  .text-albion   { color: var(--albion); }
+  .text-ctos     { color: var(--ctos); }
+
+  /* Fond couleur faction */
+  .bg-hack       { background-color: var(--hack); }
+  .bg-albion     { background-color: var(--albion); }
+  .bg-ctos       { background-color: var(--ctos); }
+
+  /* Bordure faction */
+  .border-hack   { border-color: var(--hack); }
+  .border-albion { border-color: var(--albion); }
+  .border-ctos   { border-color: var(--ctos); }
+
+  /* Glow effects — utilisés sur les éléments actifs */
+  .glow-hack  { box-shadow: 0 0 12px oklch(0.85 0.28 145 / 50%); }
+  .glow-albion{ box-shadow: 0 0 12px oklch(0.68 0.21 38  / 50%); }
+  .glow-ctos  { box-shadow: 0 0 12px oklch(0.76 0.14 210 / 50%); }
+
+  /* Text glow */
+  .text-glow-hack  { text-shadow: 0 0 8px oklch(0.85 0.28 145 / 70%); }
+  .text-glow-albion{ text-shadow: 0 0 8px oklch(0.68 0.21 38  / 70%); }
+  .text-glow-ctos  { text-shadow: 0 0 8px oklch(0.76 0.14 210 / 70%); }
+
+  /* Scanline overlay — à appliquer sur les containers type terminal */
+  .scanline {
+    position: relative;
+    overflow: hidden;
+  }
+  .scanline::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      oklch(0 0 0 / 4%) 2px,
+      oklch(0 0 0 / 4%) 4px
+    );
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  /* Coin HUD — décoration anguleuse façon Watch Dogs */
+  .hud-corners {
+    position: relative;
+  }
+  .hud-corners::before,
+  .hud-corners::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-color: var(--hack);
+    border-style: solid;
+  }
+  .hud-corners::before {
+    top: 4px; left: 4px;
+    border-width: 1px 0 0 1px;
+  }
+  .hud-corners::after {
+    bottom: 4px; right: 4px;
+    border-width: 0 1px 1px 0;
+  }
+
+  /* Barre de statut clignotante */
+  .blink {
+    animation: dedsec-blink 1s step-end infinite;
+  }
+
+  /* Texte qui défile façon terminal */
+  .terminal-text {
+    font-family: var(--font-mono);
+    letter-spacing: 0.08em;
+  }
+}
+
+/* ============================================
+   Animations DedSec
+   ============================================ */
 @layer base {
+  @keyframes dedsec-blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+
+  @keyframes dedsec-pulse-hack {
+    0%, 100% { box-shadow: 0 0 4px  oklch(0.85 0.28 145 / 30%); }
+    50%       { box-shadow: 0 0 16px oklch(0.85 0.28 145 / 70%); }
+  }
+
+  @keyframes dedsec-pulse-ctos {
+    0%, 100% { box-shadow: 0 0 4px  oklch(0.76 0.14 210 / 30%); }
+    50%       { box-shadow: 0 0 16px oklch(0.76 0.14 210 / 70%); }
+  }
+
+  @keyframes dedsec-scanline {
+    0%   { background-position: 0 0; }
+    100% { background-position: 0 100%; }
+  }
+
+  @keyframes dedsec-glitch {
+    0%        { transform: translate(0); }
+    20%       { transform: translate(-2px, 1px); }
+    40%       { transform: translate(2px, -1px); }
+    60%       { transform: translate(-1px, 2px); }
+    80%       { transform: translate(1px, -2px); }
+    100%      { transform: translate(0); }
+  }
+
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }

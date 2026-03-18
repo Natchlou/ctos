@@ -37,6 +37,12 @@ const getIcon = (iconName?: string) => {
 };
 
 export default function MissionComponent({ data }: { data: Mission }) {
+  function capitalizeWords(str: string): string {
+  return str
+    .split(' ')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(' ');
+}
   const [completed, setCompleted] = useState(false);
 
   const handleComplete = () => {
@@ -71,24 +77,19 @@ export default function MissionComponent({ data }: { data: Mission }) {
       <div className="relative z-10 p-10 flex flex-col h-full max-w-4xl">
         {/* En-tête */}
         <header className="mb-8">
-          <h1 className="text-4xl font-bold tracking-wider uppercase mb-6 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
-            {data.title}
+          <h1 className="text-4xl font-bold tracking-wider mb-6 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]">
+            {capitalizeWords(data.title)}
           </h1>
 
-          <div className="flex items-center gap-3">
-            <div className="mt-1">
-              <Status is_completed={completed} />
-            </div>
-            <div className="flex flex-col">
-              {data.submissions.map((sub, i) => (
-                <span
-                  key={i}
-                  className="text-sm font-bold tracking-widest uppercase text-blue-100"
-                >
+          <div className="flex flex-col gap-4">
+            {data.submissions.map((sub, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <Status is_completed={completed} />
+                <span className="text-sm font-bold tracking-widest text-blue-100">
                   {sub.value}
                 </span>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </header>
 
@@ -96,7 +97,8 @@ export default function MissionComponent({ data }: { data: Mission }) {
         <div className="grow max-w-xl">
           {/* Métadonnées Markdown */}
           {data.description && (
-            <div className="prose prose-invert prose-sm max-w-none mb-12
+            <div
+              className="prose prose-invert prose-sm max-w-none mb-12
               prose-headings:text-blue-300 prose-headings:font-bold prose-headings:tracking-widest prose-headings:uppercase prose-headings:text-xs prose-headings:mb-2
               prose-p:text-slate-400 prose-p:leading-relaxed
               prose-a:text-blue-400 prose-a:underline prose-a:underline-offset-2
@@ -122,7 +124,8 @@ export default function MissionComponent({ data }: { data: Mission }) {
                 key={idx}
                 className="group relative flex items-center bg-linear-to-r from-blue-900/40 to-transparent border-l-4 border-blue-500/50 backdrop-blur-sm overflow-hidden"
                 style={{
-                  clipPath: "polygon(0 0, 95% 0, 100% 25%, 100% 100%, 5% 100%, 0 75%)",
+                  clipPath:
+                    "polygon(0 0, 95% 0, 100% 25%, 100% 100%, 5% 100%, 0 75%)",
                 }}
               >
                 <div className="bg-slate-800/80 p-3 w-16 h-16 flex items-center justify-center border-r border-white/10">
@@ -158,7 +161,8 @@ export default function MissionComponent({ data }: { data: Mission }) {
           className="group flex items-center gap-2 px-5 py-3 text-xs font-mono tracking-widest uppercase font-bold
             transition-all duration-300 disabled:cursor-not-allowed"
           style={{
-            clipPath: "polygon(0 0, 92% 0, 100% 25%, 100% 100%, 8% 100%, 0 75%)",
+            clipPath:
+              "polygon(0 0, 92% 0, 100% 25%, 100% 100%, 8% 100%, 0 75%)",
             background: completed
               ? "rgba(30, 127, 78, 0.9)"
               : "rgba(79, 172, 254, 0.15)",
@@ -181,13 +185,27 @@ export default function MissionComponent({ data }: { data: Mission }) {
             strokeWidth={2.5}
           >
             {completed ? (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M5 13l4 4L19 7"
+              />
             ) : (
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
+              />
             )}
           </svg>
 
-          <span className={completed ? "text-green-300" : "text-blue-200 group-hover:text-white"}>
+          <span
+            className={
+              completed
+                ? "text-green-300"
+                : "text-blue-200 group-hover:text-white"
+            }
+          >
             {completed ? "Mission complétée" : "Compléter la mission"}
           </span>
         </button>

@@ -24,4 +24,12 @@ type Reward = {
   order: number;
 };
 
-export type { Mission, Reward, Submission };
+type Data = {
+  id: string;
+  createdAt: Date;
+  updatedAt: Date;
+  title: string;
+  type: "text" | "audio";
+};
+
+export type { Mission, Reward, Submission, Data };

@@ -1,67 +1,45 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
-import type { CtosPoint } from "./ctOSMap";
-import { createPoint, deletePoint, getPoints } from "@/lib/actions/points";
+import type { CtosPoint, CtosZone } from "./ctOSMap";
 
 const CtosMap = dynamic(() => import("./ctOSMap"), { ssr: false });
 
-export default function CtosMapWrapper() {
-  const [points, setPoints] = useState<CtosPoint[]>([]);
-  const [loading, setLoading] = useState(true);
+type ActionResult<T> =
+  | { success: true; data: T }
+  | { success: false; error: string };
 
-  useEffect(() => {
-    const fetchPoints = async () => {
-      try {
-        const data = await getPoints();
-        setPoints(data as CtosPoint[]);
-      } catch (error) {
-        console.error("Erreur lors du chargement des points :", error);
-      } finally {
-        setLoading(false);
-      }
-    };
+interface CtosMapWrapperProps {
+  initialPoints: CtosPoint[];
+  initialZones: CtosZone[];
+  onPointAdd: (p: Omit<CtosPoint, "id">) => Promise<ActionResult<CtosPoint>>;
+  onPointDelete: (id: string) => Promise<ActionResult<{ id: string }>>;
+  onZoneAdd: (z: Omit<CtosZone, "id">) => Promise<ActionResult<CtosZone>>;
+  onZoneDelete: (id: string) => Promise<ActionResult<{ id: string }>>;
+  editMode?: boolean;
+}
 
-    fetchPoints();
-  }, []);
-
-  const handlePointAdd = async (point: CtosPoint) => {
-    try {
-      await createPoint(point);
-      const data = await getPoints();
-      setPoints(data as CtosPoint[]);
-    } catch (error) {
-      console.error("Erreur lors de l'ajout du point :", error);
-    }
-  };
-
-  const handlePointDelete = async (id: string) => {
-    try {
-      await deletePoint(id);
-      setPoints((prev) => prev.filter((p) => p.id !== id));
-    } catch (error) {
-      console.error("Erreur lors de la suppression du point :", error);
-    }
-  };
-
-  if (loading) {
-    return (
-      <div className="w-full h-full flex items-center justify-center bg-[#020d18] font-mono text-[#00d4ff] tracking-widest text-xs">
-        ctOS // CHARGEMENT DU RÉSEAU...
-      </div>
-    );
-  }
-
+export default function CtosMapWrapper({
+  initialPoints,
+  initialZones,
+  onPointAdd,
+  onPointDelete,
+  onZoneAdd,
+  onZoneDelete,
+  editMode = false
+}: CtosMapWrapperProps) {
   return (
     <div className="w-full h-full">
       <CtosMap
-        initialPoints={points}
+        initialPoints={initialPoints}
+        initialZones={initialZones}
         defaultCenter={[43.664519, 4.178753]}
         defaultZoom={14}
-        editMode={true}
-        onPointAdd={handlePointAdd}
-        onPointDelete={handlePointDelete}
+        editMode={editMode}
+        onPointAdd={async (p) => { await onPointAdd(p); }}
+        onPointDelete={async (id) => { await onPointDelete(id); }}
+        onZoneAdd={async (z) => { await onZoneAdd(z); }}
+        onZoneDelete={async (id) => { await onZoneDelete(id); }}
       />
     </div>
   );
