@@ -7,7 +7,7 @@ import {
 } from "@/lib/actions";
 import CtosMapWrapper from "../ctOSMapWrapper";
 
-export default async function CtosMapServer() {
+export default async function CtosMapServer({editMode = false}: {editMode: boolean}) {
   const result = await getMapData();
 
   if (!result.success) {
@@ -28,7 +28,7 @@ export default async function CtosMapServer() {
       onPointDelete={deletePoint}
       onZoneAdd={createZone}
       onZoneDelete={deleteZone}
-      editMode={false}
+      editMode={editMode}
     />
   );
 }

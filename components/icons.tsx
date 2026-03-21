@@ -19,7 +19,7 @@ function CoinIcon({ size = 24, className }: { size?: number; className?: string 
         points="50,8 92,50 50,92 8,50"
         fill="none"
         stroke="url(#strokeGradient)"
-        strokeWidth="10"
+        strokeWidth="20"
         strokeLinejoin="round"
         filter="url(#glow)"
       />

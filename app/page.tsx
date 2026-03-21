@@ -15,7 +15,7 @@ const Fallback = (
 export default function Home() {
   return (
     <TabNav
-      mapPage={<MapsPage />}
+      mapPage={<MapsPage editMode={false}/>}
       missionsPage={<MissionsPage />}
       dataPage={<DataPage />}
       fallback={Fallback}
