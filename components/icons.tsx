@@ -1,3 +1,5 @@
+import { EuroIcon } from "lucide-react";
+
 function CoinIcon({ size = 24, className }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" className={className}>
@@ -28,7 +30,7 @@ function CoinIcon({ size = 24, className }: { size?: number; className?: string 
 }
 
 function MoneyIcon() {
-  return 
+  return <EuroIcon />
 }
 
-export { CoinIcon };
+export { CoinIcon, MoneyIcon };

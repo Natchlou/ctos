@@ -1,10 +1,11 @@
 type Props = {
   title: string;
   type: "audio" | "text";
+  description: string;
 };
 export default function ItemData({ data }: { data: Props }) {
   return (
-    <div>
+    <div className="p-4">
       <div
         style={{
           fontFamily: "'Rajdhani', sans-serif",
@@ -16,6 +17,9 @@ export default function ItemData({ data }: { data: Props }) {
       >
         {data.title}
         <hr />
+        <p className="mt-8">
+          {data.description}
+        </p>
       </div>
     </div>
   );

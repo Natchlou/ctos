@@ -1,0 +1,1 @@
+ALTER TABLE `data_entries` ADD `description` text NOT NULL;

@@ -8,4 +8,27 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: "sqlite", schema }),
   baseURL: "http://localhost:3000/",
   emailAndPassword: { enabled: true },
+  user: {
+    additionalFields: {
+      points: {
+        type: "number",
+        defaultValue: 0,
+      },
+      money: {
+        type: "number",
+        defaultValue: 0,
+      },
+    },
+  },
+
+  session: {
+    additionalFields: {
+      points: {
+        type: "number",
+      },
+      money: {
+        type: "number",
+      },
+    },
+  },
 });

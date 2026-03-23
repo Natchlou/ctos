@@ -2,76 +2,52 @@
 
 import { useState, useEffect } from "react";
 import { createDataEntry, getDataEntries, deleteDataEntry } from "@/lib/actions";
-import type { Data } from "@/lib/schema";
+import { FormBuilder } from "@/components/form-builder";
+import { FieldConfig } from "@/components/auto-form-field";
+import { DATA_TYPES, type Data } from "@/lib/schema";
+import { z } from "zod";
+import { toast } from "sonner";
 
-type DataForm = {
-  title: string;
-  type: "audio" | "text";
-};
+// ─── Schéma ──────────────────────────────────────────────────────────────────
 
-const defaultData = (): DataForm => ({
-  title: "",
-  type: "text",
+const dataEntrySchema = z.object({
+  title: z.string().min(1, "Le titre est requis"),
+  type: z.enum(DATA_TYPES),
+  description: z.string().min(1, "La description est requise"),
 });
+
+type DataEntryForm = z.infer<typeof dataEntrySchema>;
+
+const fields: FieldConfig<DataEntryForm>[] = [
+  { name: "title",       label: "Title",       placeholder: "Data title…" },
+  { name: "type",        label: "Type",        type: "select", options: DATA_TYPES.map((t) => ({ label: t, value: t })) },
+  { name: "description", label: "Description", type: "textarea", placeholder: "Description…" },
+];
+
+// ─── Composant ───────────────────────────────────────────────────────────────
 
 export default function DataManager() {
   const [datas, setDatas] = useState<Data[]>([]);
   const [loadingTable, setLoadingTable] = useState(true);
   const [panelOpen, setPanelOpen] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
-
-  const [form, setForm] = useState<DataForm>(defaultData());
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const fetchDatas = async () => {
-    try {
-      const result = await getDataEntries();
-      if (!result.success) { setError(result.error); return; }
-      setDatas(result.data);
-    } catch (err) {
-      console.error("Erreur chargement données :", err);
-      setError("Connexion perdue");
-    } finally {
-      setLoadingTable(false);
-    }
+    setLoadingTable(true);
+    const result = await getDataEntries();
+    if (!result.success) { setError(result.error); return; }
+    setDatas(result.data);
+    setLoadingTable(false);
   };
 
   useEffect(() => { fetchDatas(); }, []);
 
-  const setField = <K extends keyof DataForm>(key: K, value: DataForm[K]) =>
-    setForm((prev) => ({ ...prev, [key]: value }));
-
   const handleDelete = async (id: string) => {
     setDeletingId(id);
-    try {
-      const result = await deleteDataEntry(id);
-      if (!result.success) { console.error(result.error); return; }
-      setDatas((prev) => prev.filter((d) => d.id !== id));
-    } catch (err) {
-      console.error("Erreur suppression :", err);
-    } finally {
-      setDeletingId(null);
-    }
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    try {
-      const result = await createDataEntry({ title: form.title, type: form.type });
-      if (!result.success) { console.error(result.error); return; }
-      setSubmitted(true);
-      setForm(defaultData());
-      setPanelOpen(false);
-      fetchDatas();
-      setTimeout(() => setSubmitted(false), 3000);
-    } catch (err) {
-      console.error("Erreur lors de la création :", err);
-    } finally {
-      setLoading(false);
-    }
+    const result = await deleteDataEntry(id);
+    if (result.success) setDatas((prev) => prev.filter((d) => d.id !== id));
+    setDeletingId(null);
   };
 
   return (
@@ -146,58 +122,39 @@ export default function DataManager() {
       `}</style>
 
       <div className="mf-root">
-        {/* Toolbar */}
         <div className="mf-toolbar">
           <span className="mf-toolbar-title">
             {loadingTable ? "…" : `${datas.length} data${datas.length !== 1 ? "s" : ""}`}
           </span>
-          <button className="mf-btn-new" onClick={() => setPanelOpen(true)}>
-            + New Data
-          </button>
+          <button className="mf-btn-new" onClick={() => setPanelOpen(true)}>+ New Data</button>
         </div>
 
         {error && <p className="mf-error">✕ {error}</p>}
 
-        {/* Table */}
+        {/* Table inchangée */}
         <div className="mf-table-wrap">
           <table className="mf-table">
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Type</th>
-                <th>Created</th>
-                <th></th>
-              </tr>
-            </thead>
+            <thead><tr><th>Title</th><th>Description</th><th>Type</th><th>Created</th><th /></tr></thead>
             <tbody>
               {loadingTable ? (
                 <tr className="mf-empty"><td colSpan={4}>CHARGEMENT…</td></tr>
               ) : datas.length === 0 ? (
-                <tr className="mf-empty"><td colSpan={4}>AUCUNE DONNÉE — CRÉEZ LA PREMIÈRE</td></tr>
-              ) : (
-                datas.map((d) => (
-                  <tr key={d.id}>
-                    <td className="mf-td-title">{d.title}</td>
-                    <td>
-                      <span className={`mf-type-badge mf-type-${d.type}`}>
-                        {d.type === "audio" ? "🎵 audio" : "📝 text"}
-                      </span>
-                    </td>
-                    <td style={{ color: "rgba(232,228,220,0.4)", fontSize: 11 }}>
-                      {new Date(d.createdAt).toLocaleDateString("fr-FR")}
-                    </td>
-                    <td>
-                      <button
-                        className="mf-btn-delete"
-                        onClick={() => handleDelete(d.id)}
-                        disabled={deletingId === d.id}
-                      >
-                        {deletingId === d.id ? "…" : "supprimer"}
-                      </button>
-                    </td>
-                  </tr>
-                ))
-              )}
+                <tr className="mf-empty"><td colSpan={4}>AUCUNE DONNÉE</td></tr>
+              ) : datas.map((d) => (
+                <tr key={d.id}>
+                  <td className="mf-td-title">{d.title}</td>
+                  <td className="mf-td-title">{d.description}</td>
+                  <td><span className={`mf-type-badge mf-type-${d.type}`}>{d.type}</span></td>
+                  <td style={{ color: "rgba(232,228,220,0.4)", fontSize: 11 }}>
+                    {new Date(d.createdAt).toLocaleDateString("fr-FR")}
+                  </td>
+                  <td>
+                    <button className="mf-btn-delete" onClick={() => handleDelete(d.id)} disabled={deletingId === d.id}>
+                      {deletingId === d.id ? "…" : "supprimer"}
+                    </button>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -206,59 +163,31 @@ export default function DataManager() {
       {/* Overlay */}
       <div className={`mf-overlay${panelOpen ? " open" : ""}`} onClick={() => setPanelOpen(false)} />
 
-      {/* Slide panel */}
+      {/* Panel — seul le contenu du formulaire change */}
       <div className={`mf-panel${panelOpen ? " open" : ""}`}>
         <div className="mf-panel-close">
           <button className="mf-btn-close" onClick={() => setPanelOpen(false)}>✕ fermer</button>
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="mf-card">
-            <div className="mf-card-header">
-              <span className="mf-header-badge" />
-              <h2 className="mf-card-title">New Data</h2>
-            </div>
-
-            <div className="mf-field">
-              <label className="mf-label">Title</label>
-              <input
-                className="mf-input"
-                placeholder="Data title…"
-                value={form.title}
-                onChange={(e) => setField("title", e.target.value)}
-                required
-              />
-            </div>
-
-            <div className="mf-field">
-              <label className="mf-label">Type</label>
-              <div className="mf-type-toggle">
-                <button
-                  type="button"
-                  className={`mf-type-btn${form.type === "text" ? " active-text" : ""}`}
-                  onClick={() => setField("type", "text")}
-                >
-                  📝 Text
-                </button>
-                <button
-                  type="button"
-                  className={`mf-type-btn${form.type === "audio" ? " active-audio" : ""}`}
-                  onClick={() => setField("type", "audio")}
-                >
-                  🎵 Audio
-                </button>
-              </div>
-            </div>
-
-            <button
-              type="submit"
-              disabled={loading}
-              className={`mf-btn-submit${submitted ? " success" : ""}`}
-            >
-              {loading ? "Saving…" : submitted ? "✓ Data saved" : "Create data"}
-            </button>
+        <div className="mf-card">
+          <div className="mf-card-header">
+            <span className="mf-header-badge" />
+            <h2 className="mf-card-title">New Data</h2>
           </div>
-        </form>
+
+          <FormBuilder
+            schema={dataEntrySchema}
+            defaultValues={{ title: "", type: "text", description: "" }}
+            fields={fields}
+            action={createDataEntry}
+            submitLabel="Create data"
+            successMessage="Nouvelle donnée ajouté !"
+            onSuccess={() => {
+              setPanelOpen(false);
+              fetchDatas();
+            }}
+          />
+        </div>
       </div>
     </>
   );

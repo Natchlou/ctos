@@ -1,4 +1,5 @@
-export * from '@/lib/auth-schema'
+// @/lib/schema.ts
+export * from "@/lib/auth-schema";
 import { sql } from "drizzle-orm";
 import {
   sqliteTable,
@@ -11,7 +12,12 @@ import {
 // ─── Enums (stockés comme text avec check) ────────────────────────────────────
 
 export const POINT_CATEGORIES = [
-  "camera", "hackable", "objective", "enemy", "intel", "custom",
+  "camera",
+  "hackable",
+  "objective",
+  "enemy",
+  "intel",
+  "custom",
 ] as const;
 
 export const ZONE_SHAPES = ["circle", "rectangle", "polygon"] as const;
@@ -23,26 +29,28 @@ export const STATUSES = ["active", "offline", "compromised"] as const;
 export const ctosPoints = sqliteTable(
   "ctos_points",
   {
-    id:          text("id").primaryKey(),         // UUID
-    lat:         real("lat").notNull(),
-    lng:         real("lng").notNull(),
-    label:       text("label").notNull(),
-    category:    text("category", { enum: POINT_CATEGORIES }).notNull().default("custom"),
-    status:      text("status",   { enum: STATUSES         }).notNull().default("active"),
+    id: text("id").primaryKey(), // UUID
+    lat: real("lat").notNull(),
+    lng: real("lng").notNull(),
+    label: text("label").notNull(),
+    category: text("category", { enum: POINT_CATEGORIES })
+      .notNull()
+      .default("custom"),
+    status: text("status", { enum: STATUSES }).notNull().default("active"),
     description: text("description"),
     // JSON sérialisé : { "Firewall": "Niveau 3", ... }
-    metadata:    text("metadata"),
-    createdAt:   integer("created_at", { mode: "timestamp" })
+    metadata: text("metadata"),
+    createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),
-    updatedAt:   integer("updated_at", { mode: "timestamp" })
+    updatedAt: integer("updated_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),
   },
   (t) => ({
     idxCategory: index("idx_points_category").on(t.category),
-    idxStatus:   index("idx_points_status").on(t.status),
-  })
+    idxStatus: index("idx_points_status").on(t.status),
+  }),
 );
 
 // ─── Table : ctos_zones ───────────────────────────────────────────────────────
@@ -59,17 +67,19 @@ export const ctosPoints = sqliteTable(
 export const ctosZones = sqliteTable(
   "ctos_zones",
   {
-    id:          text("id").primaryKey(),
-    shape:       text("shape", { enum: ZONE_SHAPES }).notNull(),
-    label:       text("label").notNull(),
-    category:    text("category", { enum: POINT_CATEGORIES }).notNull().default("custom"),
-    status:      text("status",   { enum: STATUSES         }).notNull().default("active"),
+    id: text("id").primaryKey(),
+    shape: text("shape", { enum: ZONE_SHAPES }).notNull(),
+    label: text("label").notNull(),
+    category: text("category", { enum: POINT_CATEGORIES })
+      .notNull()
+      .default("custom"),
+    status: text("status", { enum: STATUSES }).notNull().default("active"),
     description: text("description"),
 
     // ── Cercle ────────────────────────────────────────────────────────────
     centerLat: real("center_lat"),
     centerLng: real("center_lng"),
-    radiusM:   real("radius_m"),           // mètres
+    radiusM: real("radius_m"), // mètres
 
     // ── Rectangle ─────────────────────────────────────────────────────────
     swLat: real("sw_lat"),
@@ -82,7 +92,7 @@ export const ctosZones = sqliteTable(
     vertices: text("vertices"),
 
     // ── Commun ────────────────────────────────────────────────────────────
-    metadata:  text("metadata"),           // JSON : Record<string, string>
+    metadata: text("metadata"), // JSON : Record<string, string>
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),
@@ -92,9 +102,9 @@ export const ctosZones = sqliteTable(
   },
   (t) => ({
     idxCategory: index("idx_zones_category").on(t.category),
-    idxShape:    index("idx_zones_shape").on(t.shape),
-    idxStatus:   index("idx_zones_status").on(t.status),
-  })
+    idxShape: index("idx_zones_shape").on(t.shape),
+    idxStatus: index("idx_zones_status").on(t.status),
+  }),
 );
 
 // ─── Table : missions ─────────────────────────────────────────────────────────
@@ -102,20 +112,20 @@ export const ctosZones = sqliteTable(
 export const missions = sqliteTable(
   "missions",
   {
-    id:          text("id").primaryKey(),
-    title:       text("title").notNull(),
+    id: text("id").primaryKey(),
+    title: text("title").notNull(),
     description: text("description").notNull(),
-    image:       text("image"),                 // URL ou chemin
-    createdAt:   integer("created_at", { mode: "timestamp" })
+    image: text("image"), // URL ou chemin
+    createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),
-    updatedAt:   integer("updated_at", { mode: "timestamp" })
+    updatedAt: integer("updated_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),
   },
   (t) => ({
     idxTitle: index("idx_missions_title").on(t.title),
-  })
+  }),
 );
 
 // ─── Table : rewards ──────────────────────────────────────────────────────────
@@ -123,19 +133,19 @@ export const missions = sqliteTable(
 export const rewards = sqliteTable(
   "rewards",
   {
-    id:        text("id").primaryKey(),
+    id: text("id").primaryKey(),
     missionId: text("mission_id")
       .notNull()
       .references(() => missions.id, { onDelete: "cascade" }),
-    value:     text("value").notNull(),
-    icon:      text("icon").notNull(),
-    label:     text("label"),               // null autorisé
-    order:     integer("order").notNull().default(0),
+    value: text("value").notNull(),
+    icon: text("icon").notNull(),
+    label: text("label"), // null autorisé
+    order: integer("order").notNull().default(0),
   },
   (t) => ({
     idxMission: index("idx_rewards_mission").on(t.missionId),
-    idxOrder:   index("idx_rewards_order").on(t.missionId, t.order),
-  })
+    idxOrder: index("idx_rewards_order").on(t.missionId, t.order),
+  }),
 );
 
 // ─── Table : submissions ──────────────────────────────────────────────────────
@@ -143,18 +153,18 @@ export const rewards = sqliteTable(
 export const submissions = sqliteTable(
   "submissions",
   {
-    id:        text("id").primaryKey(),
+    id: text("id").primaryKey(),
     missionId: text("mission_id")
       .notNull()
       .references(() => missions.id, { onDelete: "cascade" }),
-    value:     text("value").notNull(),
+    value: text("value").notNull(),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),
   },
   (t) => ({
     idxMission: index("idx_submissions_mission").on(t.missionId),
-  })
+  }),
 );
 
 // ─── Table : data ─────────────────────────────────────────────────────────────
@@ -164,9 +174,10 @@ export const DATA_TYPES = ["text", "audio"] as const;
 export const dataEntries = sqliteTable(
   "data_entries",
   {
-    id:        text("id").primaryKey(),
-    title:     text("title").notNull(),
-    type:      text("type", { enum: DATA_TYPES }).notNull().default("text"),
+    id: text("id").primaryKey(),
+    title: text("title").notNull(),
+    type: text("type", { enum: DATA_TYPES }).notNull().default("text"),
+    description: text("description").notNull(),
     createdAt: integer("created_at", { mode: "timestamp" })
       .notNull()
       .default(sql`(unixepoch())`),
@@ -176,27 +187,27 @@ export const dataEntries = sqliteTable(
   },
   (t) => ({
     idxType: index("idx_data_type").on(t.type),
-  })
+  }),
 );
 
 // ─── Types inférés ────────────────────────────────────────────────────────────
 
-export type DbPoint       = typeof ctosPoints.$inferSelect;
+export type DbPoint = typeof ctosPoints.$inferSelect;
 export type DbPointInsert = typeof ctosPoints.$inferInsert;
 
-export type DbZone        = typeof ctosZones.$inferSelect;
-export type DbZoneInsert  = typeof ctosZones.$inferInsert;
+export type DbZone = typeof ctosZones.$inferSelect;
+export type DbZoneInsert = typeof ctosZones.$inferInsert;
 
-export type DbMission       = typeof missions.$inferSelect;
+export type DbMission = typeof missions.$inferSelect;
 export type DbMissionInsert = typeof missions.$inferInsert;
 
-export type DbReward        = typeof rewards.$inferSelect;
-export type DbRewardInsert  = typeof rewards.$inferInsert;
+export type DbReward = typeof rewards.$inferSelect;
+export type DbRewardInsert = typeof rewards.$inferInsert;
 
-export type DbSubmission       = typeof submissions.$inferSelect;
+export type DbSubmission = typeof submissions.$inferSelect;
 export type DbSubmissionInsert = typeof submissions.$inferInsert;
 
-export type DbDataEntry       = typeof dataEntries.$inferSelect;
+export type DbDataEntry = typeof dataEntries.$inferSelect;
 export type DbDataEntryInsert = typeof dataEntries.$inferInsert;
 // ─── Types applicatifs ────────────────────────────────────────────────────────
 
@@ -232,6 +243,7 @@ type Data = {
   updatedAt: Date;
   title: string;
   type: "text" | "audio";
+  description: string;
 };
 
 export type { Mission, Reward, Submission, Data };

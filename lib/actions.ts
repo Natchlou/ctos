@@ -1,3 +1,4 @@
+// @/lib/actions.ts
 "use server";
 
 import { eq } from "drizzle-orm";
@@ -603,6 +604,7 @@ function rowToData(row: DbDataEntry): Data {
     id: row.id,
     title: row.title,
     type: row.type,
+    description: row.description,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
   };
@@ -648,6 +650,7 @@ export async function createDataEntry(
       id: crypto.randomUUID(),
       title: data.title,
       type: data.type,
+      description: data.description
     };
     await db.insert(dataEntries).values(insert);
     const [row] = await db

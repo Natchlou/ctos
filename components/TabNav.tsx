@@ -1,35 +1,45 @@
 "use client";
 
 import { useState } from "react";
-import { CoinIcon } from "@/components/icons";
+import { CoinIcon, MoneyIcon } from "@/components/icons";
+import { authClient } from "@/lib/auth-client";
 
 type Tab = "Map" | "Missions" | "Tech" | "Team" | "Data" | "Store";
 
 const TABS: Tab[] = ["Map", "Missions", "Tech", "Team", "Data", "Store"];
 
 interface NavProps {
-  mapPage:      React.ReactNode;
+  mapPage: React.ReactNode;
   missionsPage: React.ReactNode;
-  dataPage:     React.ReactNode;
-  fallback:     React.ReactNode;
+  dataPage: React.ReactNode;
+  fallback: React.ReactNode;
 }
 
-export default function TabNav({ mapPage, missionsPage, dataPage, fallback }: NavProps) {
+export default function TabNav({
+  mapPage,
+  missionsPage,
+  dataPage,
+  fallback,
+}: NavProps) {
   const [activeTab, setActiveTab] = useState<Tab>("Map");
 
+  const { data: session, isPending } = authClient.useSession();
+
+  const points: number = session?.user?.points ?? 0;
+  const money: number = session?.user?.money ?? 0;
+
   const content: Record<Tab, React.ReactNode> = {
-    Map:      mapPage,
+    Map: mapPage,
     Missions: missionsPage,
-    Data:     dataPage,
-    Tech:     fallback,
-    Team:     fallback,
-    Store:    fallback,
+    Data: dataPage,
+    Tech: fallback,
+    Team: fallback,
+    Store: fallback,
   };
 
   return (
     <div className="h-screen overflow-hidden bg-zinc-50 font-sans dark:bg-black">
       <main className="h-full w-full flex flex-col bg-white dark:bg-black">
-
         <nav className="flex-none flex gap-1 border-b border-zinc-200 dark:border-zinc-800 px-4 py-2 items-center">
           {TABS.map((tab) => (
             <button
@@ -46,18 +56,28 @@ export default function TabNav({ mapPage, missionsPage, dataPage, fallback }: Na
               {tab}
             </button>
           ))}
-          <div className="ml-auto">
+
+          <div className="ml-auto flex gap-8">
             <p className="flex items-center gap-2">
               <CoinIcon />
-              <span className="text-xl font-bold">10</span>
+              <span className="text-xl font-bold">
+                {isPending
+                  ? "..."
+                  : new Intl.NumberFormat(navigator.languages).format(points)}
+              </span>
+            </p>
+            <p className="flex items-center gap-2">
+              <MoneyIcon />
+              <span className="text-xl font-bold">
+                {isPending
+                  ? "..."
+                  : new Intl.NumberFormat(navigator.languages).format(money)}
+              </span>
             </p>
           </div>
         </nav>
 
-        <div className="flex-1 min-h-0">
-          {content[activeTab]}
-        </div>
-
+        <div className="flex-1 min-h-0">{content[activeTab]}</div>
       </main>
     </div>
   );
